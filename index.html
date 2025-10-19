@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Libra</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-deep-dark: #000005;
+    --bg-dark-blue: #020412;
+    --bg-dark-purple: #050210;
+    --bg-dark-indigo: #03030c;
+
+    --figure:#ffffff;
+    --stroke:#ffffff;
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    overflow:hidden;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    color:#cbd5e1;
+    display:grid; place-items:center;
+
+    background:
+      radial-gradient(1000px 700px at 20% 80%, rgba(5, 5, 20, 0.4), transparent 70%),
+      radial-gradient(1200px 800px at 80% 20%, rgba(10, 5, 25, 0.3), transparent 65%),
+      radial-gradient(800px 600px at 50% 10%, rgba(15, 5, 30, 0.2), transparent 75%),
+
+      radial-gradient(800px 600px at 30% 20%, rgba(22, 74, 138, .08), transparent 70%),
+      radial-gradient(900px 700px at 70% 70%, rgba(106, 27, 154, .06), transparent 65%),
+
+      radial-gradient(1800px 1400px at 50% 50%, var(--bg-deep-dark), var(--bg-dark-blue) 85%),
+      radial-gradient(1600px 1200px at 40% 60%, var(--bg-dark-indigo), var(--bg-dark-purple) 90%);
+  }
+
+  .stars, .stars::before, .stars::after{
+    position: fixed;
+    inset: 0;
+    content: "";
+    background-repeat: repeat;
+    pointer-events: none;
+  }
+  .stars{
+    background-image:
+      radial-gradient(2px 2px at 10% 20%, #cfe3ff 50%, transparent 52%),
+      radial-gradient(1.5px 1.5px at 30% 40%, #cfe3ff 50%, transparent 52%),
+      radial-gradient(1.7px 1.7px at 60% 25%, #cfe3ff 50%, transparent 52%),
+      radial-gradient(1.6px 1.6px at 80% 15%, #cfe3ff 50%, transparent 52%),
+      radial-gradient(1.8px 1.8px at 75% 60%, #cfe3ff 50%, transparent 52%),
+      radial-gradient(1.4px 1.4px at 15% 70%, #cfe3ff 50%, transparent 52%),
+      radial-gradient(1.6px 1.6px at 48% 85%, #cfe3ff 50%, transparent 52%);
+    animation: twinkle 4.5s ease-in-out infinite;
+    opacity:.9;
+  }
+  .stars::before{
+    background-image:
+      radial-gradient(2.6px 2.6px at 20% 15%, #e9f3ff 50%, transparent 52%),
+      radial-gradient(2.2px 2.2px at 55% 35%, #e9f3ff 50%, transparent 52%),
+      radial-gradient(2.4px 2.4px at 88% 30%, #e9f3ff 50%, transparent 52%),
+      radial-gradient(2.5px 2.5px at 35% 75%, #e9f3ff 50%, transparent 52%),
+      radial-gradient(2.3px 2.3px at 70% 80%, #e9f3ff 50%, transparent 52%);
+    animation: twinkle 3.8s ease-in-out infinite;
+    animation-delay: .8s;
+    opacity:.95;
+  }
+  .stars::after{
+    background-image:
+      radial-gradient(3.2px 3.2px at 12% 52%, #ffffff 50%, transparent 52%),
+      radial-gradient(3px 3px at 44% 12%, #ffffff 50%, transparent 52%),
+      radial-gradient(3.4px 3.4px at 76% 48%, #ffffff 50%, transparent 52%),
+      radial-gradient(3px 3px at 90% 72%, #ffffff 50%, transparent 52%);
+    animation: twinkle 5.2s ease-in-out infinite;
+    animation-delay: 1.5s;
+    opacity:1;
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:.5; transform:translateY(0) }
+    50%    { opacity:1;  transform:translateY(-.6px) }
+  }
+
+  .title {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(42px, 7vw, 96px);
+    line-height: 1;
+    letter-spacing: .02em;
+    color: #fff;
+    text-shadow:
+      0 0 8px rgba(255,255,255,.65),
+      0 0 24px rgba(140,180,255,.45),
+      0 0 48px rgba(120,70,255,.35);
+    user-select: none;
+    white-space: nowrap;
+    z-index: 10;
+  }
+
+  svg .glow{
+    filter: drop-shadow(0 0 12px rgba(255,255,255,.35))
+            drop-shadow(0 0 28px rgba(120,180,255,.25));
+  }
+
+  @keyframes sway {
+    from { transform: rotate(-1.8deg); }
+    to { transform: rotate(1.8deg); }
+  }
+  .scale {
+    transform-origin: 300px 110px;
+    animation: sway 4s ease-in-out infinite alternate;
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" aria-hidden="true"></div>
+<div class="title" aria-hidden="true">Katya</div>
+
+<svg viewBox="0 0 600 400" width="90%" aria-label="Стилизованные чашечные весы на глубоком космическом фоне">
+  <defs>
+    <radialGradient id="neb" cx="50%" cy="40%" r="60%">
+      <stop offset="0%"  stop-color="rgba(50, 80, 120, .15)"/>
+      <stop offset="60%" stop-color="rgba(80, 50, 120, .1)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+    </radialGradient>
+  </defs>
+  <circle cx="300" cy="180" r="260" fill="url(#neb)" opacity=".3"/>
+
+  <g class="scale glow" fill="var(--figure)" stroke="var(--stroke)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M300 85 C305 70, 317 64, 325 58 C314 58, 307 54, 300 46 C293 54, 286 58, 275 58 C283 64, 295 70, 300 85 Z" />
+    <path d="M300 125 C292 120, 290 110, 300 98 C310 110, 308 120, 300 125 Z" />
+    <path d="M120 130
+             C160 120, 210 112, 260 110
+             C280 109, 320 109, 340 110
+             C390 112, 440 120, 480 130
+             C498 135, 514 131, 520 120
+             C527 108, 518 96, 502 96
+             C492 96, 485 102, 483 110
+             C481 118, 486 126, 496 128
+             M120 130
+             C102 135, 86 131, 80 120
+             C73 108, 82 96, 98 96
+             C108 96, 115 102, 117 110
+             C119 118, 114 126, 104 128" fill="none" />
+    <circle cx="180" cy="126" r="9"/>
+    <circle cx="420" cy="126" r="9"/>
+    <path d="M265 112 C285 130, 315 130, 335 112 C320 115, 280 115, 265 112 Z"/>
+    <g fill="none" stroke="var(--stroke)" stroke-width="6">
+      <path d="M180 126 L140 220" />
+      <path d="M180 126 L220 220" />
+      <path d="M420 126 L380 220" />
+      <path d="M420 126 L460 220" />
+    </g>
+    <g>
+      <path d="M120 220 Q180 240 240 220" fill="none" stroke="var(--stroke)" stroke-width="10"/>
+      <path d="M120 220 Q180 260 240 220 Q180 232 120 220 Z" />
+      <circle cx="140" cy="220" r="4"/><circle cx="220" cy="220" r="4"/>
+    </g>
+    <g>
+      <path d="M360 220 Q420 240 480 220" fill="none" stroke="var(--stroke)" stroke-width="10"/>
+      <path d="M360 220 Q420 260 480 220 Q420 232 360 220 Z" />
+      <circle cx="380" cy="220" r="4"/><circle cx="460" cy="220" r="4"/>
+    </g>
+  </g>
+
+  <g opacity="0.95">
+    <circle cx="70" cy="60" r="1.6" fill="#cfe3ff">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="3.2s" begin=".2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="520" cy="70" r="1.6" fill="#cfe3ff">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="4s" begin=".8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="420" cy="30" r="1.5" fill="#cfe3ff">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="3.6s" begin="1.1s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="90" cy="200" r="1.4" fill="#cfe3ff">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="4.4s" begin=".5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="300" cy="80" r="1.4" fill="#cfe3ff">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="3.8s" begin="0s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="250" cy="140" r="1.3" fill="#cfe3ff">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="3.1s" begin="1.3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="560" cy="160" r="1.5" fill="#cfe3ff">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="4.8s" begin=".3s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>
+</body>
+</html>
